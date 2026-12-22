@@ -1,6 +1,6 @@
 # Domain
 
-Custom domain: `higanov.my.id` (`https://higanov.my.id`)
+Custom domain: `hirganov.my.id` (`https://hirganov.my.id`)
 
 Before setup:
 - Confirm desired domain name
