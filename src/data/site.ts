@@ -45,10 +45,10 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: "email",
     label: "Direct Email",
-    value: "pandhega.g12@gmail.com",
-    href: "mailto:pandhega.g12@gmail.com",
+    value: "contactme@hirganov.my.id",
+    href: "mailto:contactme@hirganov.my.id",
     verified: true,
-    note: "Verified direct email from LinkedIn profile.",
+    note: "Verified direct email address.",
   },
   {
     id: "linkedin",
