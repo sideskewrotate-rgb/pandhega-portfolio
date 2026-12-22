@@ -114,7 +114,7 @@ export default function HomePage() {
           <SectionHeading
             code="SEC-02 // INDUSTRIAL BACKGROUND"
             title="Experience Snapshot"
-            description="Practical progression from European shop-floor mechanical fitting and oil & gas PPIC to industrial technical sales."
+            description="Career progression across oil & gas PPIC, B2B industrial technical sales, European manufacturing at Škoda Group, and AI-assisted systems."
             action={
               <Link
                 href="/experience"

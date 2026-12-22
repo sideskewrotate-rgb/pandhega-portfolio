@@ -66,13 +66,32 @@ export interface EducationItem {
   institution: string;
   degree: string;
   field: string;
+  period: string;
   academicFocus: string[];
 }
 
 export interface CertificationItem {
   title: string;
   type: "Formal Certification" | "Technical Familiarity";
+  issuer?: string;
+  period?: string;
+  credentialId?: string;
+  credentialUrl?: string;
   detail: string;
+}
+
+export interface LanguageItem {
+  language: string;
+  proficiency: string;
+  note?: string;
+}
+
+export interface RecommendationItem {
+  author: string;
+  role: string;
+  date: string;
+  quote: string;
+  source: string;
 }
 
 export interface CapabilityGroup {

@@ -514,6 +514,48 @@ export const PROJECTS: Project[] = [
     links: [],
     images: [],
   },
+  {
+    id: "PRJ-12",
+    slug: "gedee-weiler-lathe-cut-research",
+    title: "Maximum Depth of Cut Research — Gedee Weiler MLZ-250G Lathe",
+    shortDescription:
+      "Manufacturing technology final assignment investigating maximum depth-of-cut capabilities on the Gedee Weiler MLZ-250G precision lathe at Politeknik ATMI Surakarta.",
+    domain: "Mechanical Engineering / Machining Research",
+    category: "Engineering & Hardware",
+    status: "Research",
+    statusDetail: "Completed academic final assignment at Politeknik ATMI Surakarta (Nov 2018 – Oct 2019)",
+    featured: false,
+    role: "Student Researcher (Final Assignment)",
+    overview:
+      "Final assignment in Industrial Mechanical Technology at Politeknik ATMI Surakarta evaluating the practical maximum depth-of-cut capabilities and machining limits of the Gedee Weiler MLZ-250G lathe machine.",
+    problem:
+      "Determining safe, repeatable maximum cutting depths on precision workshop lathes requires empirical testing beyond nominal catalog ratings to balance material removal rate, machine rigidity, tool life, and surface quality.",
+    objective:
+      "Establish documented empirical limits for depth of cut on the Gedee Weiler MLZ-250G lathe through structured workshop testing and analytical evaluation.",
+    approach: [
+      "Define controlled turning test parameters (spindle speed, feed rate, cutting tool geometry, and incremental depth of cut).",
+      "Execute physical machining trials on the Gedee Weiler MLZ-250G lathe and observe vibration, chip formation, and machine load limits.",
+      "Analyze test measurements to summarize practical maximum cutting capabilities for workshop reference.",
+    ],
+    architecture: [
+      "Experimental turning test matrix on Gedee Weiler MLZ-250G precision lathe.",
+    ],
+    implementation: [
+      "Completed as the Diploma III final assignment in Manufacturing Technology (Nov 2018 – Oct 2019).",
+    ],
+    evidence: [
+      "Listed as completed final assignment project on verified LinkedIn profile (Politeknik ATMI Surakarta).",
+    ],
+    limitations: [
+      "Original thesis PDF and raw measurement tables are not yet uploaded to this web portfolio.",
+    ],
+    nextSteps: [
+      "Archive summary charts or excerpts from the final report if digitized.",
+    ],
+    technologies: ["Lathe Machining", "Gedee Weiler MLZ-250G", "Manufacturing Technology", "Analytical Testing"],
+    links: [],
+    images: [],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

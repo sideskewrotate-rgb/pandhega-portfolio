@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Download, FileText, Info } from "lucide-react";
+import { Download, ExternalLink, FileText, Info } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import {
   CERTIFICATIONS_AND_QUALIFICATIONS,
   EDUCATION_ITEM,
   EXPERIENCE_ITEMS,
+  LANGUAGES,
 } from "@/data/experience";
 import { CAPABILITY_GROUPS } from "@/data/capabilities";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -116,9 +117,14 @@ export default function ResumePage() {
           <h3 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-3">
             Education
           </h3>
-          <p className="text-base font-semibold text-[#eceff4]">
-            {EDUCATION_ITEM.institution}
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <p className="text-base font-semibold text-[#eceff4]">
+              {EDUCATION_ITEM.institution}
+            </p>
+            <span className="font-mono text-xs text-[#7b8698]">
+              {EDUCATION_ITEM.period}
+            </span>
+          </div>
           <p className="text-sm text-[#a7b0be] mt-0.5">
             {EDUCATION_ITEM.degree} — {EDUCATION_ITEM.field}
           </p>
@@ -135,12 +141,57 @@ export default function ResumePage() {
                 key={item.title}
                 className="rounded border border-[#232934] bg-[#0b0d10] p-3.5"
               >
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#7b8698]">
-                  {item.type}
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#7b8698]">
+                    {item.type}
+                  </p>
+                  {item.credentialUrl && (
+                    <a
+                      href={item.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[10px] text-[#e68a2e] hover:text-[#f39c3d]"
+                    >
+                      <span>Verify</span>
+                      <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
                 <p className="mt-1 text-sm font-medium text-[#eceff4]">
                   {item.title}
                 </p>
+                {(item.issuer || item.period) && (
+                  <p className="mt-0.5 font-mono text-[11px] text-[#7b8698]">
+                    {[item.issuer, item.period].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Languages */}
+        <section className="border-t border-[#232934] pt-6">
+          <h3 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-3">
+            Languages
+          </h3>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {LANGUAGES.map((lang) => (
+              <div
+                key={lang.language}
+                className="rounded border border-[#232934] bg-[#0b0d10] p-3.5"
+              >
+                <p className="text-sm font-semibold text-[#eceff4]">
+                  {lang.language}
+                </p>
+                <p className="mt-0.5 text-xs text-[#a7b0be]">
+                  {lang.proficiency}
+                </p>
+                {lang.note && (
+                  <p className="mt-1 font-mono text-[10px] text-[#7b8698]">
+                    {lang.note}
+                  </p>
+                )}
               </div>
             ))}
           </div>

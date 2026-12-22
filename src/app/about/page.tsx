@@ -115,6 +115,9 @@ export default function AboutPage() {
             <p className="mt-1 text-xs text-[#a7b0be]">
               {EDUCATION_ITEM.degree} — {EDUCATION_ITEM.field}
             </p>
+            <p className="mt-1 font-mono text-[11px] text-[#7b8698]">
+              {EDUCATION_ITEM.period}
+            </p>
           </div>
         </aside>
       </div>

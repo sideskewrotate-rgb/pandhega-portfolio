@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
-import { Award, Briefcase, GraduationCap, MapPin, Wrench } from "lucide-react";
+import {
+  Award,
+  Briefcase,
+  ExternalLink,
+  Globe,
+  GraduationCap,
+  MapPin,
+  Quote,
+  Wrench,
+} from "lucide-react";
 import {
   CERTIFICATIONS_AND_QUALIFICATIONS,
   EDUCATION_ITEM,
   EXPERIENCE_ITEMS,
+  LANGUAGES,
+  RECOMMENDATIONS,
 } from "@/data/experience";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -98,6 +109,9 @@ export default function ExperiencePage() {
               <GraduationCap className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
+              <p className="font-mono text-xs text-[#e68a2e] mb-1">
+                {EDUCATION_ITEM.period}
+              </p>
               <h3 className="text-lg font-semibold text-[#eceff4]">
                 {EDUCATION_ITEM.institution}
               </h3>
@@ -139,9 +153,34 @@ export default function ExperiencePage() {
                   <p className="text-sm font-semibold text-[#eceff4]">
                     {cert.title}
                   </p>
+                  {(cert.issuer || cert.period) && (
+                    <p className="mt-0.5 font-mono text-[11px] text-[#7b8698]">
+                      {[cert.issuer, cert.period].filter(Boolean).join(" · ")}
+                    </p>
+                  )}
                   <p className="mt-1 text-xs text-[#a7b0be] leading-relaxed">
                     {cert.detail}
                   </p>
+                  {(cert.credentialId || cert.credentialUrl) && (
+                    <div className="mt-1.5 flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                      {cert.credentialId && (
+                        <span className="text-[#7b8698]">
+                          ID: {cert.credentialId}
+                        </span>
+                      )}
+                      {cert.credentialUrl && (
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#e68a2e] hover:text-[#f39c3d] transition-colors"
+                        >
+                          <span>Verify</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
@@ -164,6 +203,58 @@ export default function ExperiencePage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Languages & Recommendations */}
+      <section className="mt-14 grid gap-5 md:grid-cols-2">
+        <div className="rounded-lg border border-[#232934] bg-[#12151b] p-6">
+          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-4">
+            <Globe className="h-4 w-4" aria-hidden="true" />
+            <span>Languages</span>
+          </p>
+          <ul className="space-y-3.5">
+            {LANGUAGES.map((lang) => (
+              <li
+                key={lang.language}
+                className="border-l-2 border-[#343d4d] pl-3.5"
+              >
+                <p className="text-sm font-semibold text-[#eceff4]">
+                  {lang.language}
+                </p>
+                <p className="mt-0.5 text-xs text-[#a7b0be]">
+                  {lang.proficiency}
+                </p>
+                {lang.note && (
+                  <p className="mt-0.5 font-mono text-[11px] text-[#7b8698]">
+                    {lang.note}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-lg border border-[#232934] bg-[#12151b] p-6">
+          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-4">
+            <Quote className="h-4 w-4" aria-hidden="true" />
+            <span>LinkedIn Recommendation</span>
+          </p>
+          <div className="space-y-4">
+            {RECOMMENDATIONS.map((rec) => (
+              <blockquote
+                key={rec.author}
+                className="border-l-2 border-[#e68a2e]/50 pl-3.5"
+              >
+                <p className="text-sm italic text-[#eceff4]/90 leading-relaxed">
+                  &ldquo;{rec.quote}&rdquo;
+                </p>
+                <footer className="mt-2 font-mono text-[11px] text-[#7b8698]">
+                  — {rec.author} · {rec.date} ({rec.source})
+                </footer>
+              </blockquote>
+            ))}
           </div>
         </div>
       </section>
