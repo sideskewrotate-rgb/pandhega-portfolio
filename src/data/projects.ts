@@ -252,11 +252,9 @@ export const PROJECTS: Project[] = [
     ],
     limitations: [
       "Currently uses local file persistence (data/db.json via json-driver.js); requires swapping src/repositories/ to a managed database (e.g., Supabase Postgres, Neon, or MongoDB) before deploying to ephemeral serverless hosting.",
-      "Public GitHub repository and hosted live demo URL are not yet published; verified links will be added once the repository is published.",
     ],
     nextSteps: [
-      "Publish tech-sales-crm to its own GitHub repository and attach the verified repository link.",
-      "Swap the JSON repository driver to a managed Postgres/Supabase backend and deploy a live demo.",
+      "Swap the JSON repository driver to a managed Postgres/Supabase backend and deploy a hosted live demo.",
       "Connect src/core/ai-engine.js to the Google Gemini API for live opportunity and technical-solution recommendations.",
     ],
     technologies: [
@@ -269,7 +267,13 @@ export const PROJECTS: Project[] = [
       "REST API",
       "Repository Pattern",
     ],
-    links: [],
+    links: [
+      {
+        label: "GitHub Repository",
+        href: "https://github.com/sideskewrotate-rgb/tech-sales-crm",
+        verified: true,
+      },
+    ],
     images: [
       {
         src: "/images/projects/tech-sales-crm/dashboard.png",

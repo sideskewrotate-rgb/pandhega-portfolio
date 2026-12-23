@@ -22,6 +22,9 @@ Next.js 15 (App Router), React 19, Tailwind CSS, Recharts, jsPDF, Lucide React, 
 - Verified live in browser at `1440×900` across Dashboard, Opportunities Kanban, Quotations, and Companies with HTTP 200 and zero console errors.
 - 4 real UI screenshots stored in `public/images/projects/tech-sales-crm/`.
 
+## Verified Links
+- GitHub Repository: https://github.com/sideskewrotate-rgb/tech-sales-crm
+
 ## Limitations & Next Steps
 - Uses local JSON persistence (`data/db.json`) for local development; requires swapping `src/repositories/` to a managed database before serverless deployment.
-- Standalone GitHub repository and live demo URL pending publication.
+- Hosted live demo URL pending managed database migration.
