@@ -3,7 +3,7 @@
 | ID | Project | Domain | Status | Priority |
 |---|---|---|---|---|
 | 01 | Pixel Story Engine | Software / Creative Systems | Implemented & Tested per project history | Featured |
-| 02 | Personal Technical Sales CRM | Sales / Software | In Development or concept; confirm exact state | Featured |
+| 02 | Personal Technical Sales CRM | Sales / Software | Implemented & Tested | Featured |
 | 03 | AI Agent Workflow | AI / System Design | Exploration | Featured |
 | 04 | Native macOS Game Mod Bridge | Software / Research | Feasibility & Architecture | Secondary |
 | 05 | Local Quest | Business / Product | Business Concept | Secondary |
