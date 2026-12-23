@@ -17,7 +17,7 @@ export function MetadataLabel({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 font-mono text-xs tracking-wider uppercase text-[#7b8698] ${className}`}
+      className={`inline-flex items-center gap-2 font-mono text-xs tracking-wider uppercase text-[#AEB5BD] ${className}`}
     >
       {children}
     </span>
@@ -33,23 +33,23 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const HeadingTag = as;
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-[#232934] pb-6 mb-8">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-[#363B42] pb-6 mb-8">
       <div className="max-w-2xl">
-        <MetadataLabel className="mb-2 text-[#e68a2e]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#e68a2e]" aria-hidden="true" />
+        <MetadataLabel className="mb-2 text-[#F28C28]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F28C28]" aria-hidden="true" />
           {code}
         </MetadataLabel>
         <HeadingTag
           className={
             as === "h1"
-              ? "text-3xl sm:text-4xl font-semibold tracking-tight text-[#eceff4]"
-              : "text-2xl sm:text-3xl font-semibold tracking-tight text-[#eceff4]"
+              ? "text-3xl sm:text-4xl font-semibold tracking-tight text-[#D8DEE5]"
+              : "text-2xl sm:text-3xl font-semibold tracking-tight text-[#D8DEE5]"
           }
         >
           {title}
         </HeadingTag>
         {description && (
-          <p className="mt-2.5 text-sm sm:text-base text-[#a7b0be] leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-[#AEB5BD] leading-relaxed">
             {description}
           </p>
         )}

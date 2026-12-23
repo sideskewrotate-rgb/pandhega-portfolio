@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Info } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Info } from "lucide-react";
 import {
   PROJECTS,
   getProjectBySlug,
@@ -29,16 +29,17 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.shortDescription,
+    alternates: { canonical: `/projects/${project.slug}` },
   };
 }
 
 function CaseStudyList({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-2.5 text-sm sm:text-base text-[#a7b0be] leading-relaxed">
+    <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB5BD] leading-relaxed">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-2.5">
           <span
-            className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#e68a2e]"
+            className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F28C28]"
             aria-hidden="true"
           />
           <span>{item}</span>
@@ -74,32 +75,32 @@ export default async function ProjectDetailPage({
       />
 
       {/* Case Study Header */}
-      <header className="border-b border-[#232934] pb-8">
+      <header className="border-b border-[#363B42] pb-8">
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <span className="font-mono text-xs text-[#7b8698]">{project.id}</span>
-          <span className="text-[#343d4d]" aria-hidden="true">/</span>
-          <span className="font-mono text-xs uppercase tracking-wider text-[#e68a2e]">
+          <span className="font-mono text-xs text-[#828B96]">{project.id}</span>
+          <span className="text-[#363B42]" aria-hidden="true">/</span>
+          <span className="font-mono text-xs uppercase tracking-wider text-[#F28C28]">
             {project.domain}
           </span>
           <ProjectStatusBadge status={project.status} />
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#eceff4]">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#D8DEE5]">
           {project.title}
         </h1>
 
-        <p className="mt-4 max-w-3xl text-base sm:text-lg text-[#a7b0be] leading-relaxed">
+        <p className="mt-4 max-w-3xl text-base sm:text-lg text-[#AEB5BD] leading-relaxed">
           {project.overview}
         </p>
 
         {/* Status Integrity Callout */}
-        <div className="mt-6 flex items-start gap-3 rounded-lg border border-[#232934] bg-[#12151b] px-4 py-3.5 text-sm">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#e68a2e]" aria-hidden="true" />
+        <div className="mt-6 flex items-start gap-3 rounded-sm border border-[#363B42] bg-[#1D2024] px-4 py-3.5 text-sm">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#F28C28]" aria-hidden="true" />
           <div>
-            <span className="font-mono text-xs uppercase tracking-wider text-[#eceff4]">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#D8DEE5]">
               Status Verification:{" "}
             </span>
-            <span className="text-[#a7b0be]">{project.statusDetail}</span>
+            <span className="text-[#AEB5BD]">{project.statusDetail}</span>
           </div>
         </div>
 
@@ -108,7 +109,7 @@ export default async function ProjectDetailPage({
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="rounded border border-[#232934] bg-[#0b0d10] px-2.5 py-1 font-mono text-xs text-[#eceff4]/90"
+              className="rounded-sm border border-[#363B42] bg-[#24282D] px-2.5 py-1 font-mono text-xs text-[#D8DEE5]"
             >
               {tech}
             </span>
@@ -116,14 +117,14 @@ export default async function ProjectDetailPage({
         </div>
       </header>
 
-      {/* Visual Evidence or Explicit Placeholder */}
+      {/* Visual Evidence or Conceptual Frame */}
       <section className="my-8" aria-label="Visual Evidence">
         {project.images.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2">
             {project.images.map((img) => (
               <figure
                 key={img.src}
-                className="overflow-hidden rounded-lg border border-[#232934] bg-[#12151b]"
+                className="overflow-hidden rounded-sm border border-[#363B42] bg-[#24282D]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -133,7 +134,7 @@ export default async function ProjectDetailPage({
                   className="w-full h-auto object-cover"
                 />
                 {img.caption && (
-                  <figcaption className="border-t border-[#232934] px-4 py-2.5 font-mono text-xs text-[#7b8698]">
+                  <figcaption className="border-t border-[#363B42] px-4 py-2.5 font-mono text-xs text-[#AEB5BD]">
                     {img.caption}
                   </figcaption>
                 )}
@@ -151,71 +152,71 @@ export default async function ProjectDetailPage({
       {/* Case Study Body */}
       <div className="space-y-10 max-w-3xl">
         <section>
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-2">
-            01 // Problem & Context
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[#F28C28] mb-2">
+            01 // Problem &amp; Context
           </h2>
-          <p className="text-sm sm:text-base text-[#a7b0be] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#AEB5BD] leading-relaxed">
             {project.problem}
           </p>
         </section>
 
         <section>
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-2">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[#F28C28] mb-2">
             02 // Objective
           </h2>
-          <p className="text-sm sm:text-base text-[#a7b0be] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#AEB5BD] leading-relaxed">
             {project.objective}
           </p>
         </section>
 
         <section>
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-3">
-            03 // Approach
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[#F28C28] mb-3">
+            03 // Solution Approach &amp; Design Decisions
           </h2>
           <CaseStudyList items={project.approach} />
         </section>
 
         <section>
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-3">
-            04 // Architecture & Design
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[#F28C28] mb-3">
+            04 // System Architecture
           </h2>
           <CaseStudyList items={project.architecture} />
         </section>
 
         <section>
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-3">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[#F28C28] mb-3">
             05 // Implementation
           </h2>
           <CaseStudyList items={project.implementation} />
         </section>
 
-        <section className="rounded-lg border border-[#232934] bg-[#12151b] p-5 sm:p-6">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-3">
-            06 // Evidence & Documented Results
+        <section className="rounded-sm border border-[#363B42] bg-[#1D2024] p-5 sm:p-6">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[#34C759] mb-3">
+            06 // Validation &amp; Verified Results
           </h2>
           <CaseStudyList items={project.evidence} />
         </section>
 
         <div className="grid gap-6 sm:grid-cols-2">
-          <section className="rounded-lg border border-[#232934] bg-[#12151b] p-5">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#a7b0be] mb-3">
-              07 // Limitations & Risks
+          <section className="rounded-sm border border-[#363B42] bg-[#24282D] p-5">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-[#AEB5BD] mb-3">
+              07 // Constraints &amp; Limitations
             </h2>
             <CaseStudyList items={project.limitations} />
           </section>
 
-          <section className="rounded-lg border border-[#232934] bg-[#12151b] p-5">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-3">
-              08 // Next Steps
+          <section className="rounded-sm border border-[#363B42] bg-[#24282D] p-5">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-[#F28C28] mb-3">
+              08 // Lessons &amp; Next Steps
             </h2>
             <CaseStudyList items={project.nextSteps} />
           </section>
         </div>
 
-        {/* Verified External Links (if any) */}
+        {/* Verified External Links */}
         {verifiedLinks.length > 0 && (
           <section>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#e68a2e] mb-3">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-[#F28C28] mb-3">
               09 // Verified Links
             </h2>
             <div className="flex flex-wrap gap-3">
@@ -225,10 +226,10 @@ export default async function ProjectDetailPage({
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded border border-[#343d4d] bg-[#12151b] px-4 py-2 text-sm text-[#eceff4] hover:border-[#e68a2e] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-sm border border-[#363B42] bg-[#24282D] px-4 py-2 text-sm text-[#D8DEE5] hover:border-[#F28C28] transition-colors"
                 >
                   <span>{link.label}</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#e68a2e]" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 text-[#F28C28]" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -236,11 +237,30 @@ export default async function ProjectDetailPage({
         )}
       </div>
 
+      {/* Case Study CTA */}
+      <section className="mt-12 rounded-sm border border-[#363B42] bg-[#1D2024] p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-wider text-[#F28C28]">
+            Need a Similar System?
+          </p>
+          <p className="mt-1 text-base font-semibold text-[#D8DEE5]">
+            Discuss how this architecture or workflow approach can fit your operation.
+          </p>
+        </div>
+        <Link
+          href="/contact"
+          className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-[#F28C28] px-5 py-2.5 text-sm font-semibold text-[#17191C] hover:bg-[#ff9d3d] transition-colors"
+        >
+          <span>Discuss a Similar Project</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </section>
+
       {/* Back Link */}
-      <div className="mt-12 pt-8 border-t border-[#232934]">
+      <div className="mt-10 pt-8 border-t border-[#363B42]">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#e68a2e] hover:text-[#f39c3d]"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#F28C28] hover:text-[#ff9d3d]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to all projects</span>
@@ -248,8 +268,8 @@ export default async function ProjectDetailPage({
       </div>
 
       {/* Related Projects */}
-      <section className="mt-14 pt-10 border-t border-[#232934]">
-        <h2 className="text-xl font-semibold text-[#eceff4] mb-6">
+      <section className="mt-12 pt-10 border-t border-[#363B42]">
+        <h2 className="text-xl font-semibold text-[#D8DEE5] mb-6">
           Related Projects
         </h2>
         <div className="grid gap-5 md:grid-cols-3">
