@@ -115,6 +115,28 @@ export default async function ProjectDetailPage({
             </span>
           ))}
         </div>
+
+        {/* Top Verified Action Links (e.g. Live Demo & Repo) */}
+        {verifiedLinks.length > 0 && (
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {verifiedLinks.map((link, idx) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  idx === 0
+                    ? "inline-flex items-center gap-2 rounded-sm bg-[#F28C28] px-4 py-2 text-sm font-semibold text-[#17191C] hover:bg-[#ff9d3d] transition-colors"
+                    : "inline-flex items-center gap-2 rounded-sm border border-[#363B42] bg-[#24282D] px-4 py-2 text-sm text-[#D8DEE5] hover:border-[#F28C28] transition-colors"
+                }
+              >
+                <span>{link.label}</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        )}
       </header>
 
       {/* Visual Evidence or Conceptual Frame */}
